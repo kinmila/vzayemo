@@ -13,3 +13,5 @@ Revision 15:03: user requested only discussed wording. Removed promotional hero,
 15:10: supplied Zoom photo included in both locales in LOCAL draft at user request. No external publication; public participant consent remains to confirm. Responsive/image-load checks pass.
 
 15:24 mobile-first correction: centered brand, short existing description, supplied photo (future video slot), schedule, remaining content. No new copy. Both languages and four widths pass browser checks.
+
+15:27 dark background matching supplied Zoom image. Replaced paraphrased intro with literal excerpt from user invitation; participation and practice instructions restored to supplied wording with minimal sentence-start capitalization; EN translated correspondingly.
