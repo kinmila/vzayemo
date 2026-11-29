@@ -11,3 +11,5 @@ Not published. DNS unchanged. Before public launch confirm cardholder consent, f
 Revision 15:03: user requested only discussed wording. Removed promotional hero, slogans, seal, numbered labels and navigation; single readable column, brand and language switch only. Both locales rebuilt and browser-tested.
 
 15:10: supplied Zoom photo included in both locales in LOCAL draft at user request. No external publication; public participant consent remains to confirm. Responsive/image-load checks pass.
+
+15:24 mobile-first correction: centered brand, short existing description, supplied photo (future video slot), schedule, remaining content. No new copy. Both languages and four widths pass browser checks.
