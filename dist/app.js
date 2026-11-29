@@ -7,3 +7,8 @@ const pronunciation=document.querySelector('.pronunciation');const audio=documen
 pronunciation?.addEventListener('click',async event=>{event.preventDefault();const status=document.querySelector('.audio-status');status.textContent='';try{audio.currentTime=0;pronunciation.setAttribute('aria-busy','true');await audio.play();}catch{status.textContent=lang==='uk'?'Не вдалося відтворити аудіо. Спробуйте ще раз.':'Audio could not play. Please try again.';pronunciation.removeAttribute('aria-busy');}});
 audio?.addEventListener('ended',()=>pronunciation.removeAttribute('aria-busy'));
 audio?.addEventListener('error',()=>pronunciation.removeAttribute('aria-busy'));
+
+const menu=document.querySelector('.site-menu');
+menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.locale){try{localStorage.setItem('vzayemo-language',link.dataset.locale);}catch{}}menu.open=false;}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary').focus();}});
+document.addEventListener('click',event=>{if(menu?.open&&!menu.contains(event.target))menu.open=false;});
