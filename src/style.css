@@ -10,3 +10,5 @@
 .site-menu{position:absolute;right:0;top:20px;margin:0;padding:0;border:0;z-index:5;text-align:left;font:14px/1.5 Arial,sans-serif}.site-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;cursor:pointer}.site-menu>summary::-webkit-details-marker{display:none}.site-menu[open]>summary{margin:0}.site-menu nav{position:absolute;top:42px;right:0;width:230px;max-width:calc(100vw - 44px);padding:12px;background:#191919;border:1px solid #343434;box-shadow:0 8px 24px #0008}.site-menu nav>a,.site-menu .languages a{display:block;padding:10px 12px;text-decoration:none}.site-menu nav a:hover{background:#242424}.site-menu .languages{position:static;display:block;margin-top:8px;padding-top:8px;border-top:1px solid #343434}.section,.schedule{scroll-margin-top:16px}
 
 .meeting-copy{margin-top:24px}
+
+.countdown{text-align:center;margin:24px 0 0;font-size:15px}.countdown-value{white-space:nowrap;font-variant-numeric:tabular-nums}
