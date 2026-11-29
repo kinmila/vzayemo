@@ -60,3 +60,7 @@ User requested public sharing. Dedicated Quick Tunnel now exposes existing stati
 ## Paragraph swap + countdown — 2026-11-29 17:04 CET
 Swapped participation and not-prayer paragraphs in both locales: not-prayer now after video; participation in How to take part, after nonmember instruction. All supplied paragraph text preserved. Added countdown before schedule, exact UK label Наступне взаємовчання за: / EN Next shared silence in:, HH:MM:SS, recomputed from actual Date each second and on tab visibility. Uses existing Kyiv09/22 recurrence/DST conversion. During15minute session displays Взаємовчання триває / Shared silence is happening now, then switches to next start. Hidden without JavaScript, schedule fallback remains. No ticking screenreader announcements(role timer/aria-live off). Same public tunnel/address.
 Verification PASS16site language/viewport/JS combos with swapped paragraph assertions;12countdown boundary cases locally and on public HTTPS(Kyiv winter/summer, before/start/end15min, midnight/nextday, real ticking/zero crossing, other visitor timezone), public mobile/desktop menu/video/audio/email regressionPASS; UKmobile screenshot inspected.
+
+## Passcode note — 2026-11-29 17:14 CET
+Moved existing Zoom-passcode/admin email note into How to take part / Як долучитися disclosure in both locales; text/link unchanged, standalone note removed. Both portable files rebuilt.
+Public browserPASS both locales: note inside disclosure only, initially hidden, summary click reveals, email decodes to exact mailto.
