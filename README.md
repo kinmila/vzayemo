@@ -64,3 +64,5 @@ Verification PASS16site language/viewport/JS combos with swapped paragraph asser
 ## Passcode note — 2026-11-29 17:14 CET
 Moved existing Zoom-passcode/admin email note into How to take part / Як долучитися disclosure in both locales; text/link unchanged, standalone note removed. Both portable files rebuilt.
 Public browserPASS both locales: note inside disclosure only, initially hidden, summary click reveals, email decodes to exact mailto.
+
+2026-11-29 17:19: club membership heading, description and mail link moved inside participation disclosure in both locales, after passcode note; text/link unchanged. Portable files rebuilt.
