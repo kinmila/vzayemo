@@ -9,3 +9,5 @@ Local tests: node check.cjs (existing local Playwright dependency, system Chromi
 Not published. DNS unchanged. Before public launch confirm cardholder consent, final wording and independent review. Preview screenshot is a design draft, not proof of public availability. Source/build retained locally.
 
 Revision 15:03: user requested only discussed wording. Removed promotional hero, slogans, seal, numbered labels and navigation; single readable column, brand and language switch only. Both locales rebuilt and browser-tested.
+
+15:10: supplied Zoom photo included in both locales in LOCAL draft at user request. No external publication; public participant consent remains to confirm. Responsive/image-load checks pass.
