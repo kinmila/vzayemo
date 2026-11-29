@@ -70,3 +70,5 @@ Public browserPASS both locales: note inside disclosure only, initially hidden, 
 2026-11-29 17:28 spacing correction: blank gap after participation disclosure was accumulated details bottom margin + practice section bottom padding/border + About top padding, not leftover club content. Removed bottom practice padding/border and last details bottom margin, About top padding24px, only at this boundary in both locales. Baseline measured summary-to-About-heading gap98px mobile/114px desktop.
 
 2026-11-29 17:31 footer: compact13px menu duplicates five burger section links in the same order, localized EN/UK. Contact address block retains existing vzayemo@gmail.com only, localized label, no invented contact channels. Wraps on narrow screens; single language switch remains inside burger. Portable files regenerated.
+
+2026-11-29 17:39: schedule hash target moved from two-session grid to countdown itself, both locales; burger/footer links unchanged and now land on timer. Countdown label+digits pure white(#fff), scroll-margin24px. Portable files regenerated.
