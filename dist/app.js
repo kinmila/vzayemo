@@ -17,8 +17,8 @@ function updateCountdown(){
 const box=document.querySelector('.countdown');if(!box)return;
 const now=new Date();const dates=[9,22].map(hour=>nextSession(hour,now));const active=dates.some(date=>date<=now&&now-date<15*60000);const label=box.querySelector('.countdown-label');const value=box.querySelector('.countdown-value');
 box.hidden=false;
-if(active){label.textContent=lang==='uk'?'Взаємовчання триває':'Shared silence is happening now';value.textContent='';return;}
-label.textContent=lang==='uk'?'Наступне взаємовчання за:':'Next shared silence in:';
+if(active){label.textContent=lang==='uk'?'Взаємовчання триває':'Vzayemo-silence is happening now';value.textContent='';return;}
+label.textContent=lang==='uk'?'Наступне взаємовчання за:':'Next Vzayemo-silence in:';
 const seconds=Math.max(0,Math.ceil((Math.min(...dates.map(Number))-now.getTime())/1000));
 value.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
