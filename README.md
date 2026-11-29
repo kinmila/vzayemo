@@ -7,3 +7,5 @@ Both daily 09:00/22:00 Kyiv meetings currently use the same password-free URL at
 Local tests: node check.cjs (existing local Playwright dependency, system Chromium); 320/390/768/1440, both languages with and without JS, actual language clicks, disclosures, no overflow/pageerrors; inspected desktop/mobile screenshots. Time module checked winter/summer and both DST transition days. Mailbox and Zoom admission not live verified. Copy button delivery not yet independently verified.
 
 Not published. DNS unchanged. Before public launch confirm cardholder consent, final wording and independent review. Preview screenshot is a design draft, not proof of public availability. Source/build retained locally.
+
+Revision 15:03: user requested only discussed wording. Removed promotional hero, slogans, seal, numbered labels and navigation; single readable column, brand and language switch only. Both locales rebuilt and browser-tested.
