@@ -49,3 +49,7 @@ Verification: check-menu-locale.cjs PASS uk-UA redirect, uk as secondary browser
 ## Shared-silence copy — 2026-11-29 16:47 CET
 Renamed displayed practice heading and burger item to ВзаємоМовчання / Vzayemo-silence (existing -silence anchors unchanged). Immediately below video and above schedule: exact supplied Ukrainian gathering sentence and participation instruction, plus corresponding English translation. Moved first instruction out of disclosure to avoid duplication; other instructions and original Principle paragraphs unchanged.24px gap after video. Both portable files regenerated.
 Verification PASS:16browser combinations, exact post-video Ukrainian/English paragraphs and placement assertions, original Principle equality, locale switch/noJS/media/time regressions; UKmobile screenshot inspected.
+
+## Invitation placement — 2026-11-29 16:52 CET
+Moved gathering sentence above video (below practice heading), participation instruction stays below video. Session labels now Ранкова / Вечірня and Morning / Evening, still09:00/22:00Kyiv recurrence. English translated invitation moved correspondingly; no other copy/media/navigation changes. Both portable files regenerated.
+Verification PASS16 browser combinations including exact invitation before video, participation after video and Morning/Evening labels in both languages; UKmobile screenshot inspected.
