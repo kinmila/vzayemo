@@ -12,3 +12,5 @@
 .meeting-copy{margin-top:24px}
 
 .countdown{text-align:center;margin:24px 0 0;font-size:15px}.countdown-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+#en-silence,#uk-silence{padding-bottom:0;border-bottom:0}#en-silence>.body>details,#uk-silence>.body>details{margin-bottom:0}#en-about,#uk-about{padding-top:24px}

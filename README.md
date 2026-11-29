@@ -66,3 +66,5 @@ Moved existing Zoom-passcode/admin email note into How to take part / Як до�
 Public browserPASS both locales: note inside disclosure only, initially hidden, summary click reveals, email decodes to exact mailto.
 
 2026-11-29 17:19: club membership heading, description and mail link moved inside participation disclosure in both locales, after passcode note; text/link unchanged. Portable files rebuilt.
+
+2026-11-29 17:28 spacing correction: blank gap after participation disclosure was accumulated details bottom margin + practice section bottom padding/border + About top padding, not leftover club content. Removed bottom practice padding/border and last details bottom margin, About top padding24px, only at this boundary in both locales. Baseline measured summary-to-About-heading gap98px mobile/114px desktop.
