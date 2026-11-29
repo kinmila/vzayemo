@@ -1,0 +1,9 @@
+# Vzayemo first preview
+
+Private local draft built 2026-11-29 from KinMila’s supplied brief. Branch preview/first-version. Node build.mjs produces one bilingual index.html. No external dependencies for build. System Georgia serif, ivory/olive/bronze editorial design. No participant photos or future placeholder sections.
+
+Both daily 09:00/22:00 Kyiv meetings currently use the same password-free URL at user request. Removing pwd from link does not disable Zoom meeting passcode. Applications are mailto only, manually administered; no backend or Zoom integration. Individual card recipients are expressly separate from fund legal details. No fund IBAN/use of funds invented.
+
+Local tests: node check.cjs (existing local Playwright dependency, system Chromium); 320/390/768/1440, both languages with and without JS, actual language clicks, disclosures, no overflow/pageerrors; inspected desktop/mobile screenshots. Time module checked winter/summer and both DST transition days. Mailbox and Zoom admission not live verified. Copy button delivery not yet independently verified.
+
+Not published. DNS unchanged. Before public launch confirm cardholder consent, final wording and independent review. Preview screenshot is a design draft, not proof of public availability. Source/build retained locally.

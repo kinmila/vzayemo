@@ -1,0 +1,3 @@
+export function parts(d){return Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).filter(p=>p.type!=='literal').map(p=>[p.type,+p.value]));}
+export function instant(y,m,d,h){const target=Date.UTC(y,m-1,d,h);let t=target;for(let i=0;i<4;i++){const p=parts(new Date(t));t+=target-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);}return new Date(t);}
+export function nextSession(h,now=new Date()){const p=parts(now);let d=instant(p.year,p.month,p.day,h);if(d.getTime()+900000<=now.getTime()){const t=new Date(Date.UTC(p.year,p.month-1,p.day+1));d=instant(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),h);}return d;}
