@@ -53,3 +53,6 @@ Verification PASS:16browser combinations, exact post-video Ukrainian/English par
 ## Invitation placement — 2026-11-29 16:52 CET
 Moved gathering sentence above video (below practice heading), participation instruction stays below video. Session labels now Ранкова / Вечірня and Morning / Evening, still09:00/22:00Kyiv recurrence. English translated invitation moved correspondingly; no other copy/media/navigation changes. Both portable files regenerated.
 Verification PASS16 browser combinations including exact invitation before video, participation after video and Morning/Evening labels in both languages; UKmobile screenshot inspected.
+
+## Temporary public preview — 2026-11-29 16:55 CET
+User requested public sharing. Dedicated Quick Tunnel now exposes existing static origin, no DNS/production edits. URL/deploy/rollback and verification: PUBLIC-PREVIEW.md. Noindex retained(not access control); address temporary.

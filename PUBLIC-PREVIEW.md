@@ -1,0 +1,16 @@
+# Vzayemo public preview
+
+Temporary HTTPS: https://jade-richard-tokyo-sessions.trycloudflare.com/
+Ukrainian direct: https://jade-richard-tokyo-sessions.trycloudflare.com/uk.html
+
+User authorized public showing on2026-11-29. Existing static origin: vzayemo-internal-static, read-only dist mount on100.90.56.118:4394 and192.168.1.215:4394. Dedicated connector vzayemo-preview-tunnel, image cloudflare/cloudflared:2026.10.4, host networking, origin http://100.90.56.118:4394, protocol http2, restart unless-stopped. No production connector or DNS edits.
+
+Quick Tunnel URL is temporary and can change after connector recreation/restart; no uptime guarantee. Its process is managed by Docker, not an exec session. To withdraw public access (owner-authorized): docker stop vzayemo-preview-tunnel. Local private static site remains available. Do not restart unrelated services. To retrieve current address: docker logs vzayemo-preview-tunnel 2>&1 | grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' .
+
+noindex meta/robots/header retained; not access control. Includes supplied participant video, Zoom link, contact and existing gifting details as in user-approved preview. Zoom admission and mail delivery not tested. Cloudflare Quick Tunnel rewrites email links in HTML and injects its email-decode script; browser decoded mailto must be verified, so raw HTML checksum is not expected to match. Static asset byte integrity can be compared exactly.
+
+Snapshot: backups/public-dist-20261129.tar.gz; pre-deployment source bbfde73. No source/config/backup directories are mounted into web root; only dist is served.
+
+Verification: public HTTPS root+UK200 and noindex headers/meta. Public Playwright390/1440 PASS: Ukrainian browser redirect, EN/UK actual menu switch, labels, video decode, real pronunciation playback, decoded email, no overflow/pageerrors; mobile screenshot inspected. Five assets(style/app/time/video/audio) byte-identical to local dist. Cloudflare prepends managed robots content, but original final User-agent:* Disallow:/ remains; origin robots hash differs by design.
+
+Independent deployment review ACCEPT: public routes/assets200 with correct types, noindex headers; Caddy serves readonly dist only; tunnel mounts none; .env/.git/config/Caddyfile/backups/delivery/package.json probes404. Own browser interaction gates also PASS.
