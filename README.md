@@ -15,3 +15,5 @@ Revision 15:03: user requested only discussed wording. Removed promotional hero,
 15:24 mobile-first correction: centered brand, short existing description, supplied photo (future video slot), schedule, remaining content. No new copy. Both languages and four widths pass browser checks.
 
 15:27 dark background matching supplied Zoom image. Replaced paraphrased intro with literal excerpt from user invitation; participation and practice instructions restored to supplied wording with minimal sentence-start capitalization; EN translated correspondingly.
+
+15:35 authoritative source is user resend. Short description and full practice description preserved verbatim in Ukrainian; supplied UA and EN Principle paragraphs preserved exactly (no extra translated sentence). English practice copy translated. source-copy.json and DOM equality assertions protect these texts. Layout unchanged.
