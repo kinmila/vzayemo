@@ -18,3 +18,5 @@
 footer{line-height:1.7;color:#b2b0ab}.footer-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:16px}.footer-nav a{display:inline-block;padding:4px 0;text-decoration:none}.footer-nav a:hover{text-decoration:underline}.footer-contact{font-style:normal;overflow-wrap:anywhere}.footer-contact>span{margin-right:8px}
 
 .countdown{color:#fff;scroll-margin-top:24px}
+
+.schedule-board{margin-top:24px;padding:22px 20px;background:#1b1b1b;border:1px solid #444;border-radius:4px}.schedule-board>.countdown{margin-top:0}.schedule-board>details{margin-bottom:0;padding-bottom:0;border-bottom:0}.schedule-board .schedule-label{margin-top:20px}@media(max-width:400px){.schedule-board{padding:20px 14px}.schedule-board .schedule{gap:14px}}
