@@ -1,7 +1,7 @@
 # Vzayemo public preview
 
-Temporary HTTPS: https://jade-richard-tokyo-sessions.trycloudflare.com/
-Ukrainian direct: https://jade-richard-tokyo-sessions.trycloudflare.com/uk.html
+Temporary HTTPS: https://dylan-praise-curves-behavioral.trycloudflare.com/
+Ukrainian direct: https://dylan-praise-curves-behavioral.trycloudflare.com/uk.html
 
 User authorized public showing on2026-11-29. Existing static origin: vzayemo-internal-static, read-only dist mount on100.90.56.118:4394 and192.168.1.215:4394. Dedicated connector vzayemo-preview-tunnel, image cloudflare/cloudflared:2026.10.4, host networking, origin http://100.90.56.118:4394, protocol http2, restart unless-stopped. No production connector or DNS edits.
 
@@ -16,3 +16,6 @@ Verification: public HTTPS root+UK200 and noindex headers/meta. Public Playwrigh
 Independent deployment review ACCEPT: public routes/assets200 with correct types, noindex headers; Caddy serves readonly dist only; tunnel mounts none; .env/.git/config/Caddyfile/backups/delivery/package.json probes404. Own browser interaction gates also PASS.
 
 2026-11-29 17:04 update: participation/not-prayer paragraphs swapped across both locales; Kyiv-aware second countdown added before schedule, active15minute session status. Both public localized markup200/noindex verified. New archive backups/public-dist-countdown-20261129.tar.gz. Countdown browser tests pause simulated clock before navigation to avoid network latency crossing the one-second-before-start test boundary.
+
+## Recovery2026-11-29 17:44 CET
+Old jade-richard-tokyo-sessions.trycloudflare.com failed530. Origin stayed200, both containers running and no restart before incident. Connector logs: edge connection lost, IPv6 edge2606:4700:a8::5 dial network unreachable; connector later retried IPv4. Restarted ONLY vzayemo-preview-tunnel; new QuickTunnel URL https://dylan-praise-curves-behavioral.trycloudflare.com, registeredIPv4 edge198.41.192.57. No content/config/origin/DNS changes. QuickTunnel links are disposable; permanent named tunnel/domain or managed static host is preferable for lasting sharing.
