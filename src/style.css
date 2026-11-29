@@ -14,3 +14,5 @@
 .countdown{text-align:center;margin:24px 0 0;font-size:15px}.countdown-value{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 #en-silence,#uk-silence{padding-bottom:0;border-bottom:0}#en-silence>.body>details,#uk-silence>.body>details{margin-bottom:0}#en-about,#uk-about{padding-top:24px}
+
+footer{line-height:1.7;color:#b2b0ab}.footer-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:16px}.footer-nav a{display:inline-block;padding:4px 0;text-decoration:none}.footer-nav a:hover{text-decoration:underline}.footer-contact{font-style:normal;overflow-wrap:anywhere}.footer-contact>span{margin-right:8px}
