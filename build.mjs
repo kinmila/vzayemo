@@ -16,3 +16,7 @@ await writeFile('dist/'+(l==='uk'?'uk.html':'index.html'),html);
 }
 for(const f of ['style.css','app.js','time.mjs','meeting.mp4','vzayemo-uk.mp3'])await copyFile('src/'+f,'dist/'+f);
 await writeFile('dist/robots.txt','User-agent: *\nDisallow: /\n');console.log('Built English and Ukrainian preview');
+
+for (const file of ['.assetsignore', '_headers', '_redirects']) {
+  await copyFile('static/'+file, 'dist/'+file);
+}

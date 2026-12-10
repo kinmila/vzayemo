@@ -2,3 +2,7 @@ preview-*.png
 
 # Local rollback copies; not part of the project source
 backups/
+
+# Local npm and Wrangler state
+node_modules/
+.wrangler/

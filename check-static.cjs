@@ -1,0 +1,49 @@
+const assert = require('node:assert/strict');
+const { readFileSync, lstatSync } = require('node:fs');
+const { join } = require('node:path');
+const { test } = require('node:test');
+
+const dist = join(__dirname, 'dist');
+const read = (file) => readFileSync(join(dist, file), 'utf8');
+
+test('only the intended site files are eligible for upload', () => {
+  assert.ok(lstatSync(dist).isDirectory());
+  assert.deepEqual(read('.assetsignore').trim().split(/\r?\n/), [
+    '/*',
+    '!/index.html',
+    '!/uk.html',
+    '!/app.js',
+    '!/style.css',
+    '!/time.mjs',
+    '!/meeting.mp4',
+    '!/vzayemo-uk.mp3',
+    '!/robots.txt',
+  ]);
+
+  for (const file of read('.assetsignore').matchAll(/^!\/(.+)$/gm)) {
+    assert.ok(lstatSync(join(dist, file[1])).isFile(), file[1]);
+  }
+});
+
+test('locale pages and indexing directives survive the static build', () => {
+  for (const [file, lang, opposite] of [
+    ['index.html', 'en', 'uk.html?lang=uk'],
+    ['uk.html', 'uk', 'index.html?lang=en'],
+  ]) {
+    const html = read(file);
+    assert.ok(html.includes(`<html lang="${lang}">`));
+    assert.ok(html.includes('<meta name="robots" content="noindex,nofollow,noarchive">'));
+    assert.ok(html.includes(`href="${opposite}"`));
+  }
+  assert.equal(read('robots.txt'), 'User-agent: *\nDisallow: /\n');
+  assert.equal(read('_headers'), '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
+});
+
+test('Workers keeps literal HTML paths, serves the root, and disables fallback', () => {
+  const { assets, main } = JSON.parse(readFileSync(join(__dirname, 'wrangler.jsonc'), 'utf8'));
+  assert.equal(main, undefined);
+  assert.equal(assets.directory, './dist');
+  assert.equal(assets.html_handling, 'none');
+  assert.equal(assets.not_found_handling, 'none');
+  assert.equal(read('_redirects'), '/ /index.html 200\n');
+});

@@ -1,0 +1,14 @@
+{
+  "name": "vzayemo",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test check-static.cjs",
+    "check:static": "npm run build && npm test",
+    "deploy": "npm run check:static && wrangler deploy --autoconfig=false",
+    "deploy:dry-run": "npm run check:static && WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --autoconfig=false"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.0"
+  }
+}

@@ -72,3 +72,31 @@ Public browserPASS both locales: note inside disclosure only, initially hidden, 
 2026-11-29 17:31 footer: compact13px menu duplicates five burger section links in the same order, localized EN/UK. Contact address block retains existing vzayemo@gmail.com only, localized label, no invented contact channels. Wraps on narrow screens; single language switch remains inside burger. Portable files regenerated.
 
 2026-11-29 17:39: schedule hash target moved from two-session grid to countdown itself, both locales; burger/footer links unchanged and now land on timer. Countdown label+digits pure white(#fff), scroll-margin24px. Portable files regenerated.
+
+## Cloudflare Workers static assets
+
+Use Node.js 22.19 or newer and npm. The vanilla build uses only Node.js.
+Wrangler is pinned to 4.173.0 in the npm lockfile.
+
+```sh
+npm ci
+npm run deploy:dry-run
+```
+
+The dry run rebuilds `dist/`, runs the static checks, and invokes Wrangler
+without uploading. Run `npm run check:static` for the dependency-free build and
+test gate. The historical Playwright checks depend on their original browser
+setup and preview endpoints.
+
+The asset allowlist limits uploads to the two locale pages, their scripts,
+stylesheet and media, and `robots.txt`. The offline HTML under `delivery/`,
+the historical `dist/meeting.jpg`, and any stale files under `dist/` are
+excluded. The root serves `index.html` through an internal rewrite so the
+browser keeps its URL, query, and hash. Both `/index.html` and `/uk.html`
+remain available directly, and missing paths return 404. Workers applies the
+same response headers as the Caddy preview. Noindex is a crawler directive
+and provides no access control.
+
+`npm run deploy` is the publishing command for a future authorized release.
+Confirm the target account, existing Worker identity (`vzayemo` is unverified),
+and public exposure before using it.
