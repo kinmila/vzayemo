@@ -1,1 +1,4 @@
 preview-*.png
+
+# Local rollback copies; not part of the project source
+backups/

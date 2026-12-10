@@ -1,7 +1,7 @@
 # Vzayemo public preview
 
-Temporary HTTPS: https://dylan-praise-curves-behavioral.trycloudflare.com/
-Ukrainian direct: https://dylan-praise-curves-behavioral.trycloudflare.com/uk.html
+Temporary HTTPS: https://chairs-richmond-intl-feel.trycloudflare.com/
+Ukrainian direct: https://chairs-richmond-intl-feel.trycloudflare.com/uk.html
 
 User authorized public showing on2026-11-29. Existing static origin: vzayemo-internal-static, read-only dist mount on100.90.56.118:4394 and192.168.1.215:4394. Dedicated connector vzayemo-preview-tunnel, image cloudflare/cloudflared:2026.10.4, host networking, origin http://100.90.56.118:4394, protocol http2, restart unless-stopped. No production connector or DNS edits.
 
@@ -19,3 +19,8 @@ Independent deployment review ACCEPT: public routes/assets200 with correct types
 
 ## Recovery2026-11-29 17:44 CET
 Old jade-richard-tokyo-sessions.trycloudflare.com failed530. Origin stayed200, both containers running and no restart before incident. Connector logs: edge connection lost, IPv6 edge2606:4700:a8::5 dial network unreachable; connector later retried IPv4. Restarted ONLY vzayemo-preview-tunnel; new QuickTunnel URL https://dylan-praise-curves-behavioral.trycloudflare.com, registeredIPv4 edge198.41.192.57. No content/config/origin/DNS changes. QuickTunnel links are disposable; permanent named tunnel/domain or managed static host is preferable for lasting sharing.
+
+2026-11-29 18:04: HTTP2 edge connection failed again; origin200. Created separate replacement vzayemo-preview-quic(image2026.10.4, hostnetwork, restart unless-stopped) with --edge-ip-version4 --protocol quic, same static origin. Registered edge198.41.192.47/zrh02. New URL https://alone-substantially-hair-projectors.trycloudflare.com/ . Prior connector retained, no content/production changes. Withdrawal of current public access: docker stop vzayemo-preview-quic (old connector also may reconnect). QUIC change is a recovery attempt, not uptime guarantee.
+
+## Address recovery 2026-12-09
+User reported old preview unavailable. Origin remains HTTP200; existing QUIC connector is healthy at https://chairs-richmond-intl-feel.trycloudflare.com/ (root and uk.html HTTPS200). Docker connector recreation on Nov30 changed the QuickTunnel hostname; old alone-substantially-hair-projectors hostname no longer resolves. No restart or content/config/DNS change needed. Current image2026.11.2; current connector remains vzayemo-preview-quic, same origin. Alternate existing HTTP2 connector address is https://animated-rather-outlets-wilson.trycloudflare.com/ (also200). Use QUIC address above as current shared preview.
