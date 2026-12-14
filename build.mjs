@@ -14,7 +14,7 @@ for (const l of ['en','uk']) {
 const html='<!doctype html><html lang="'+l+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><script>'+localeScript+'</script><title>Vzayemo — '+(l==='uk'?'ВзаємоМовчання':'Vzayemo-silence')+'</title><link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="uk" href="uk.html"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head><body>'+page(l,data[l])+'</body></html>';
 await writeFile('dist/'+(l==='uk'?'uk.html':'index.html'),html);
 }
-for(const f of ['style.css','app.js','time.mjs','meeting.mp4','vzayemo-uk.mp3'])await copyFile('src/'+f,'dist/'+f);
+for(const f of ['style.css','app.js','time.mjs','meeting.mp4','vzayemo-uk.mp3','earth-orbit.webp'])await copyFile('src/'+f,'dist/'+f);
 await writeFile('dist/robots.txt','User-agent: *\nDisallow: /\n');console.log('Built English and Ukrainian preview');
 
 for (const file of ['.assetsignore', '_headers', '_redirects']) {

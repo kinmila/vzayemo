@@ -100,3 +100,10 @@ and provides no access control.
 `npm run deploy` is the publishing command for a future authorized release.
 Confirm the target account, existing Worker identity (`vzayemo` is unverified),
 and public exposure before using it.
+
+## Orbital background
+
+The opening background uses `src/earth-orbit.webp`, a photorealistic Earth
+illustration generated with OpenAI image generation. The build serves it locally
+and the offline HTML packager embeds it. Regenerate both formats with
+`npm run build && node package.mjs`.

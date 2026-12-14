@@ -14,6 +14,7 @@ test('only the intended site files are eligible for upload', () => {
     '!/uk.html',
     '!/app.js',
     '!/style.css',
+    '!/earth-orbit.webp',
     '!/time.mjs',
     '!/meeting.mp4',
     '!/vzayemo-uk.mp3',
@@ -46,4 +47,12 @@ test('Workers keeps literal HTML paths, serves the root, and disables fallback',
   assert.equal(assets.html_handling, 'none');
   assert.equal(assets.not_found_handling, 'none');
   assert.equal(read('_redirects'), '/ /index.html 200\n');
+});
+
+test('the orbital backdrop is a local WebP copied into the static build', () => {
+  const image = readFileSync(join(dist, 'earth-orbit.webp'));
+  assert.equal(image.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  assert.deepEqual(image, readFileSync(join(__dirname, 'src', 'earth-orbit.webp')));
+  assert.match(read('style.css'), /url\("earth-orbit\.webp"\)/);
 });
