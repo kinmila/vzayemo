@@ -56,3 +56,7 @@ test('the orbital backdrop is a local WebP copied into the static build', () => 
   assert.deepEqual(image, readFileSync(join(__dirname, 'src', 'earth-orbit.webp')));
   assert.match(read('style.css'), /url\("earth-orbit\.webp"\)/);
 });
+
+ test('orbital background stays fixed independently of scrolling content', () => {
+  assert.match(read('style.css'), /body::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*pointer-events: none;/);
+});

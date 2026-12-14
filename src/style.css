@@ -21,9 +21,18 @@ footer{line-height:1.7;color:#b2b0ab}.footer-nav{display:flex;flex-wrap:wrap;gap
 
 .schedule-board{margin-top:24px;padding:22px 20px;background:#1b1b1b;border:1px solid #444;border-radius:4px}.schedule-board>.countdown{margin-top:0}.schedule-board>details{margin-bottom:0;padding-bottom:0;border-bottom:0}.schedule-board .schedule-label{margin-top:20px}@media(max-width:400px){.schedule-board{padding:20px 14px}.schedule-board .schedule{gap:14px}}
 
-/* Keep the orbital scene behind the opening content and fade into solid space. */
+/* A fixed decorative layer keeps the orbit still while content scrolls. */
 body {
   --orbit-image: url("earth-orbit.webp");
+  position: relative;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   --orbit-height: max(622px, 50.1vw);
   background-image:
     linear-gradient(to bottom, transparent 45%, #080e1a 99%, #080e1a),
@@ -37,7 +46,7 @@ body {
 }
 
 @media (max-width: 600px) {
-  body {
+  body::before {
     background-image:
       linear-gradient(to bottom, #080e1a24, #080e1a9e 34%, #080e1aba 64%, #080e1a),
       var(--orbit-image);
