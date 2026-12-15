@@ -67,7 +67,7 @@ test('Ukrainian copy and accessible native dialogs match the requested text', ()
   for (const paragraph of [...copy.ukPrinciple, ...copy.ukForWhom, ...copy.ukHow]) assert.ok(html.includes(paragraph));
   assert.match(html, /class="brand">Взаємо<\/a>/);
   assert.match(html, /<h2 >Практика Взаємомовчання<\/h2>/);
-  for (const removed of ['Кожного вечора й ранку', 'Ваш браузер не підтримує відео.', 'Це не молитва', 'квантовий принцип суперпозиції']) assert.ok(!html.includes(removed));
+  for (const removed of ['Кожного вечора й ранку', 'Ваш браузер не підтримує відео.', 'Це не молитва']) assert.ok(!html.includes(removed));
   for (const id of ['audience', 'method']) {
     assert.ok(html.includes(`data-dialog="${id}" aria-haspopup="dialog" aria-controls="${id}"`));
     assert.ok(html.includes(`<dialog id="${id}" aria-labelledby="${id}-title">`));
@@ -75,4 +75,12 @@ test('Ukrainian copy and accessible native dialogs match the requested text', ()
   assert.ok(html.includes('showModal()'));
   assert.ok(html.includes('<form method="dialog">'));
   assert.ok(!read('index.html').includes('practice-actions'));
+});
+
+test('Ukrainian session disclosures, ontology and contacts', () => {
+ const html=read('uk.html'); const copy=JSON.parse(readFileSync(join(__dirname,'source-copy.json'),'utf8'));
+ for(const text of [...copy.ukParticipation,...copy.ukOntology,copy.ukDefinition,copy.ukOntologyClosing]) assert.ok(html.includes(text));
+ assert.equal((html.match(/<summary>До взаємомовчання<\/summary>/g)||[]).length,2);
+ for(const text of ['21-55','22-00','22-15','id="uk-ontology"','id="uk-contacts"','Клуб Суверенів “Landmaker”','const dates=[8,22]','data-hour="8"']) assert.ok(html.includes(text));
+ assert.ok(!html.includes('Для не членів клубу')); assert.ok(!html.includes('Як долучитися'));
 });
