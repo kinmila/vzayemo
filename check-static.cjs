@@ -84,3 +84,16 @@ test('Ukrainian session disclosures, ontology and contacts', () => {
  for(const text of ['21-55','22-00','22-15','id="uk-ontology"','id="uk-contacts"','Клуб Суверенів “Landmaker”','const dates=[8,22]','data-hour="8"']) assert.ok(html.includes(text));
  assert.ok(!html.includes('Для не членів клубу')); assert.ok(!html.includes('Як долучитися'));
 });
+
+
+test('retired sections and navigation are absent only in Ukrainian, including offline', () => {
+  for (const html of [read('uk.html'), readFileSync(join(__dirname, 'delivery/Vzayemo-uk.html'), 'utf8')]) {
+    for (const removed of ['id="uk-about"', 'href="#uk-about"', 'id="uk-gift"', 'href="#uk-gift"', 'Хто ми', 'rainmaker.school', 'Реквізити для взаємодарування', '43744159', 'Фонд Непізнаваного', 'data-copy=', 'class="bank"', 'class="fund"']) assert.ok(!html.includes(removed), removed);
+    for (const id of ['uk-principle', 'uk-silence', 'uk-schedule', 'uk-ontology', 'uk-contacts']) assert.ok(html.includes(`id="${id}"`), id);
+    const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+    for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), match[1]);
+  }
+  for (const html of [read('index.html'), readFileSync(join(__dirname, 'delivery/Vzayemo.html'), 'utf8')]) {
+    for (const retained of ['en-about', 'en-gift', 'rainmaker.school', '43744159', 'data-copy=']) assert.ok(html.includes(retained), retained);
+  }
+});

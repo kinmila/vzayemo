@@ -31,7 +31,10 @@ function finishUkrainian(html) {
   if(start<0||end<0)throw new Error('Missing old participation instructions');
   html=html.slice(0,start)+html.slice(end+10);
   const sections=`<section class="section" id="uk-ontology"><div class="body"><h2>Онтологічна база</h2>${paragraphs(ukCopy.ukOntology)}<p><em>${ukCopy.ukOntologyClosing}</em></p></div></section><section class="section" id="uk-contacts"><div class="body"><h2>Контакти:</h2><p>Емейл: <a href="mailto:vzayemo@gmail.com">vzayemo@gmail.com</a></p><p>Клуб Суверенів “Landmaker”</p></div></section>`;
-  return html.replace('<section class="section" id="uk-about">',sections+'<section class="section" id="uk-about">');
+  // Replace the retired Ukrainian sections; shared English copy and bank data stay intact.
+  html=html.replace(/<section class="section" id="uk-about">[\s\S]*?<\/section>/,sections)
+    .replace(/<section class="section" id="uk-gift">[\s\S]*?<\/section>/,'');
+  return html.replace(/<a href="#uk-(?:about|gift)" class="">[^<]*<\/a>/g,'');
 }
 const ukApp=(await readFile('src/time.mjs','utf8')).replaceAll('export function','function')+'\n'+(await readFile('src/app.js','utf8')).replace("import {nextSession} from './time.mjs';",'').replace('const dates=[9,22]', 'const dates=[8,22]');
 const localeScript=await readFile('src/locale.js','utf8');
