@@ -84,3 +84,14 @@ test('Ukrainian session disclosures, ontology and contacts', () => {
  for(const text of ['21-55','22-00','22-15','id="uk-ontology"','id="uk-contacts"','Клуб Суверенів “Landmaker”','const dates=[8,22]','data-hour="8"']) assert.ok(html.includes(text));
  assert.ok(!html.includes('Для не членів клубу')); assert.ok(!html.includes('Як долучитися'));
 });
+
+test('readability panels are Ukrainian-only and included in the offline page', () => {
+ const html=read('uk.html');
+ const style=html.match(/<style id="uk-content-panels">([\s\S]*?)<\/style>/)[0];
+ assert.ok(style.includes('#uk main > .section:not(#uk-principle) > .body'));
+ assert.ok(style.includes('background: rgba(8, 14, 26, .82)'));
+ assert.ok(style.includes('grid-template-columns: 1fr'));
+ assert.ok(style.includes('#uk .schedule-board'));
+ assert.ok(!read('index.html').includes('uk-content-panels'));
+ assert.ok(readFileSync(join(__dirname,'delivery/Vzayemo-uk.html'),'utf8').includes(style));
+});
