@@ -60,3 +60,19 @@ test('the orbital backdrop is a local WebP copied into the static build', () => 
  test('orbital background stays fixed independently of scrolling content', () => {
   assert.match(read('style.css'), /body::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*pointer-events: none;/);
 });
+
+test('Ukrainian copy and accessible native dialogs match the requested text', () => {
+  const html = read('uk.html');
+  const copy = JSON.parse(readFileSync(join(__dirname, 'source-copy.json'), 'utf8'));
+  for (const paragraph of [...copy.ukPrinciple, ...copy.ukForWhom, ...copy.ukHow]) assert.ok(html.includes(paragraph));
+  assert.match(html, /class="brand">Взаємо<\/a>/);
+  assert.match(html, /<h2 >Практика Взаємомовчання<\/h2>/);
+  for (const removed of ['Кожного вечора й ранку', 'Ваш браузер не підтримує відео.', 'Це не молитва', 'квантовий принцип суперпозиції']) assert.ok(!html.includes(removed));
+  for (const id of ['audience', 'method']) {
+    assert.ok(html.includes(`data-dialog="${id}" aria-haspopup="dialog" aria-controls="${id}"`));
+    assert.ok(html.includes(`<dialog id="${id}" aria-labelledby="${id}-title">`));
+  }
+  assert.ok(html.includes('showModal()'));
+  assert.ok(html.includes('<form method="dialog">'));
+  assert.ok(!read('index.html').includes('practice-actions'));
+});
