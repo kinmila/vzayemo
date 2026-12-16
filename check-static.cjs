@@ -127,3 +127,17 @@ test('both Ukrainian disclosures start closed and contain the original Zoom dest
     for(const time of i?['21-55','22-00','22-15']:['07-55','08-00','08-15']) assert.ok(match[1].includes(time));
   }
 });
+
+
+test('Ukrainian definition appears once directly below practice heading, outside dialogs', () => {
+  const definition = 'Взаємомовчання - практика глибинного сутнісного спілкування у внутрішній тиші.';
+  for (const html of [read('uk.html'), readFileSync(join(__dirname, 'delivery/Vzayemo-uk.html'), 'utf8')]) {
+    assert.equal(html.split(definition).length - 1, 1);
+    assert.ok(html.includes(`<h2 >Практика Взаємомовчання</h2><p >${definition}</p><div class="practice-actions">`));
+    for (const id of ['participation-morning', 'participation-evening']) {
+      const dialog = html.match(new RegExp(`<dialog id="${id}"[\\s\\S]*?</dialog>`));
+      assert.ok(dialog, id);
+      assert.ok(!dialog[0].includes(definition), id);
+    }
+  }
+});
