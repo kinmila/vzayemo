@@ -62,3 +62,22 @@ button{ display:block;margin-inline:auto }
 
 /* Keep only the practice triggers together, without changing dialog controls. */
 .practice-actions > button{ margin-inline:0 }
+
+/* Frame the complete Ukrainian sections, not their individual controls. */
+#uk-silence,
+#uk-ontology {
+  margin-block: 24px;
+  padding: 24px clamp(14px, 4vw, 24px);
+  border: 1px solid rgb(232 229 223 / 16%);
+  border-radius: 8px;
+  background: rgb(232 229 223 / 3%);
+}
+
+/* The schedule belongs to the practice panel; avoid a second opaque card. */
+#uk-silence .schedule-board {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#uk-ontology > .body > :last-child { margin-bottom: 0 }
