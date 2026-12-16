@@ -30,12 +30,12 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         assert.equal(result.panels.length,2);
         for (const panel of result.panels) {
           assert.equal(panel.border,'1px'); assert.equal(panel.bottom,'1px');
-          assert.equal(panel.background,'rgba(232, 229, 223, 0.03)');
+          assert.equal(panel.background,'rgba(232, 229, 223, 0.06)');
           assert.equal(panel.contained,true);
         }
         assert(result.gap>=24);
-        assert.equal(result.scheduleBorder,'0px');
-        assert.equal(result.scheduleBackground,'rgba(0, 0, 0, 0)');
+        assert.equal(result.scheduleBorder,'1px');
+        assert.equal(result.scheduleBackground,'rgb(27, 27, 27)');
         assert.equal(result.contactsBorder,'0px');
         await page.locator('[data-dialog="audience"]').click();
         assert(await page.locator('#audience').isVisible());
