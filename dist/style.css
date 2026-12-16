@@ -77,3 +77,6 @@ button{ display:block;margin-inline:auto }
 
 /* The opening text has no divider; framed panels remain unchanged. */
 #en-principle,#uk-principle{border-bottom:0}
+
+/* Tighten only the opening-text to practice-panel gap by 16px. */
+#uk-principle + #uk-silence{margin-top:8px}
