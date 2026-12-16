@@ -64,7 +64,8 @@ button{ display:block;margin-inline:auto }
 .practice-actions > button{ margin-inline:0 }
 
 /* Frame the complete Ukrainian sections, not their individual controls. */
-#uk-silence,
+#en-silence, #en-ontology, #en-contacts,
+#uk-silence, #uk-contacts,
 #uk-ontology {
   margin-block: 24px;
   padding: 24px clamp(14px, 4vw, 24px);
@@ -84,3 +85,7 @@ button{ display:block;margin-inline:auto }
 /* Remove another 25px of opening-section whitespace without pulling panels over content. */
 #uk-principle{padding-bottom:11px}
 @media(max-width:600px){#uk-principle{padding-bottom:3px}}
+
+#en-principle + #en-silence{margin-top:8px}
+#en-principle{padding-bottom:11px}
+@media(max-width:600px){#en-principle{padding-bottom:3px}}

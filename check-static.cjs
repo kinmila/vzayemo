@@ -74,7 +74,7 @@ test('Ukrainian copy and accessible native dialogs match the requested text', ()
   }
   assert.ok(html.includes('showModal()'));
   assert.ok(html.includes('<form method="dialog">'));
-  assert.ok(!read('index.html').includes('practice-actions'));
+  assert.ok(read('index.html').includes('practice-actions'));
 });
 
 test('Ukrainian session disclosures, ontology and contacts', () => {
@@ -86,7 +86,7 @@ test('Ukrainian session disclosures, ontology and contacts', () => {
 });
 
 
-test('retired sections and navigation are absent only in Ukrainian, including offline', () => {
+test('retired sections and navigation are absent in both locales, including offline', () => {
   for (const html of [read('uk.html'), readFileSync(join(__dirname, 'delivery/Vzayemo-uk.html'), 'utf8')]) {
     for (const removed of ['id="uk-about"', 'href="#uk-about"', 'id="uk-gift"', 'href="#uk-gift"', 'Хто ми', 'rainmaker.school', 'Реквізити для взаємодарування', '43744159', 'Фонд Непізнаваного', 'data-copy=', 'class="bank"', 'class="fund"']) assert.ok(!html.includes(removed), removed);
     for (const id of ['uk-principle', 'uk-silence', 'uk-schedule', 'uk-ontology', 'uk-contacts']) assert.ok(html.includes(`id="${id}"`), id);
@@ -94,7 +94,7 @@ test('retired sections and navigation are absent only in Ukrainian, including of
     for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), match[1]);
   }
   for (const html of [read('index.html'), readFileSync(join(__dirname, 'delivery/Vzayemo.html'), 'utf8')]) {
-    for (const retained of ['en-about', 'en-gift', 'rainmaker.school', '43744159', 'data-copy=']) assert.ok(html.includes(retained), retained);
+    for (const removed of ['id="en-about"', 'id="en-gift"', 'rainmaker.school', '43744159', 'data-copy=']) assert.ok(!html.includes(removed), removed);
   }
 });
 
@@ -144,9 +144,19 @@ test('Ukrainian definition appears once directly below practice heading, outside
   }
 });
 
-test('only the Ukrainian opening-to-practice boundary is tightened', () => {
+test('the Ukrainian opening-to-practice boundary remains tightened', () => {
   assert.ok(read('style.css').includes('#uk-principle{padding-bottom:11px}'));
   assert.ok(read('style.css').includes('@media(max-width:600px){#uk-principle{padding-bottom:3px}}'));
   assert.match(read('style.css'), /#uk-principle\s*\+\s*#uk-silence\s*\{margin-top:8px\}/);
   assert.match(read('uk.html'), /id="uk-principle"[\s\S]*?<\/section><section class="section" id="uk-silence"/);
+});
+
+ test('translated copy, ordered unique navigation and matching structure',()=>{
+ const copy=JSON.parse(readFileSync(join(__dirname,'source-copy.json'),'utf8'));
+ for(const lang of ['en','uk']){const html=read(lang==='en'?'index.html':'uk.html');
+ for(const key of ['Principle','ForWhom','How','Participation','Ontology','Definition','OntologyClosing']){for(const text of [copy[lang+key]].flat())assert.ok(html.includes(text),text);}
+ for(const nav of html.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)){const anchors=[...nav[1].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(anchors).size,anchors.length);const positions=anchors.map(id=>html.indexOf('id="'+id+'"'));assert.ok(positions.every((p,i)=>p>=0&&(!i||p>positions[i-1])));}
+ assert.equal((html.match(/mailto:vzayemo@gmail.com/g)||[]).length,1);
+ assert.equal((html.match(/<dialog /g)||[]).length,4);
+ }
 });

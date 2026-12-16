@@ -15,7 +15,7 @@ document.addEventListener('click',event=>{if(menu?.open&&!menu.contains(event.ta
 
 function updateCountdown(){
 const box=document.querySelector('.countdown');if(!box)return;
-const now=new Date();const dates=[9,22].map(hour=>nextSession(hour,now));const active=dates.some(date=>date<=now&&now-date<15*60000);const label=box.querySelector('.countdown-label');const value=box.querySelector('.countdown-value');
+const now=new Date();const dates=[8,22].map(hour=>nextSession(hour,now));const active=dates.some(date=>date<=now&&now-date<15*60000);const label=box.querySelector('.countdown-label');const value=box.querySelector('.countdown-value');
 box.hidden=false;
 if(active){label.textContent=lang==='uk'?'Взаємовчання триває':'Vzayemo-silence is happening now';value.textContent='';return;}
 label.textContent=lang==='uk'?'Наступне взаємовчання за:':'Next Vzayemo-silence in:';
