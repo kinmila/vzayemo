@@ -145,6 +145,8 @@ test('Ukrainian definition appears once directly below practice heading, outside
 });
 
 test('only the Ukrainian opening-to-practice boundary is tightened', () => {
+  assert.ok(read('style.css').includes('#uk-principle{padding-bottom:11px}'));
+  assert.ok(read('style.css').includes('@media(max-width:600px){#uk-principle{padding-bottom:3px}}'));
   assert.match(read('style.css'), /#uk-principle\s*\+\s*#uk-silence\s*\{margin-top:8px\}/);
   assert.match(read('uk.html'), /id="uk-principle"[\s\S]*?<\/section><section class="section" id="uk-silence"/);
 });

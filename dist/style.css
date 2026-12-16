@@ -80,3 +80,7 @@ button{ display:block;margin-inline:auto }
 
 /* Tighten only the opening-text to practice-panel gap by 16px. */
 #uk-principle + #uk-silence{margin-top:8px}
+
+/* Remove another 25px of opening-section whitespace without pulling panels over content. */
+#uk-principle{padding-bottom:11px}
+@media(max-width:600px){#uk-principle{padding-bottom:3px}}
