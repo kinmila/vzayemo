@@ -97,3 +97,15 @@ test('retired sections and navigation are absent only in Ukrainian, including of
     for (const retained of ['en-about', 'en-gift', 'rainmaker.school', '43744159', 'data-copy=']) assert.ok(html.includes(retained), retained);
   }
 });
+
+test('centered actions precede video and modal close is an accessible corner cross', () => {
+  const html = read('uk.html');
+  assert.ok(html.indexOf('class="practice-actions"') < html.indexOf('<video'));
+  assert.match(html, /class="dialog-close" aria-label="Закрити"><span aria-hidden="true">×<\/span><\/button>/);
+  assert.ok(!html.includes('Закрити ×'));
+  assert.match(html, /justify-content:center;flex-wrap:wrap/);
+  assert.match(html, /\.dialog-close\{position:absolute;top:12px;right:12px/);
+  const css = read('style.css');
+  assert.match(css, /h1,h2,h3,h4,h5,h6\{ text-align:center \}/);
+  assert.match(css, /button\{ display:block;margin-inline:auto \}/);
+});

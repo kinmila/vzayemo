@@ -53,3 +53,9 @@ body::before {
     background-size: 100% var(--orbit-height), 1240px auto;
   }
 }
+
+/* Center headings and actions in both locales; corner controls keep their placement. */
+h1,h2,h3,h4,h5,h6{ text-align:center }
+button{ display:block;margin-inline:auto }
+.card-line{ flex-direction:column;align-items:center;justify-content:center }
+.text-link{ display:table;margin-inline:auto }
