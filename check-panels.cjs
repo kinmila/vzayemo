@@ -6,14 +6,15 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 (async () => {
   const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}), args:['--no-sandbox']});
   try {
-    for (const file of ['dist/uk.html','delivery/Vzayemo-uk.html']) {
+    for (const file of ['dist/uk.html','dist/index.html','delivery/Vzayemo-uk.html','delivery/Vzayemo.html']) {
       for (const width of [320,390,1440]) {
         const page = await browser.newPage({viewport:{width,height:900}});
         await page.goto(pathToFileURL(resolve(file)).href);
         const result = await page.evaluate(() => {
-          const panels = [...document.querySelectorAll('#uk-silence,#uk-ontology')];
+          const lang = document.documentElement.lang;
+          const panels = [...document.querySelectorAll('#'+lang+'-silence,#'+lang+'-ontology')];
           return {
-            openingBorder:getComputedStyle(document.querySelector('#uk-principle')).borderBottomWidth,
+            openingBorder:getComputedStyle(document.querySelector('#'+lang+'-principle')).borderBottomWidth,
             overflow: document.documentElement.scrollWidth > innerWidth,
             panels: panels.map(panel => {
               const r = panel.getBoundingClientRect(), s = getComputedStyle(panel);
@@ -24,7 +25,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
             gap:panels[1].getBoundingClientRect().top-panels[0].getBoundingClientRect().bottom,
             scheduleBorder:getComputedStyle(document.querySelector('.schedule-board')).borderTopWidth,
             scheduleBackground:getComputedStyle(document.querySelector('.schedule-board')).backgroundColor,
-            contactsBorder:getComputedStyle(document.querySelector('#uk-contacts')).borderTopWidth
+            callout: (() => {
+              const el=document.querySelector('.ontology-callout'), s=getComputedStyle(el);
+              return {inside:el.closest('section').id===lang+'-ontology', text:el.textContent, background:s.backgroundColor, border:s.borderTopWidth, align:s.textAlign};
+            })(),
+            contactsBackground:getComputedStyle(document.querySelector('#'+lang+'-contacts')).backgroundColor,
+            contactsBottom:getComputedStyle(document.querySelector('#'+lang+'-contacts')).borderBottomWidth,
+            contactsBorder:getComputedStyle(document.querySelector('#'+lang+'-contacts')).borderTopWidth
           };
         });
         assert.equal(result.overflow,false);
@@ -39,15 +46,24 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         assert.equal(result.scheduleBorder,'1px');
         assert.equal(result.scheduleBackground,'rgb(27, 27, 27)');
         assert.equal(result.contactsBorder,'0px');
+        assert.equal(result.contactsBottom,'0px');
+        assert.equal(result.contactsBackground,'rgba(0, 0, 0, 0)');
+        assert.equal(result.callout.inside,true);
+        assert.equal(result.callout.align,'center');
+        assert.equal(result.callout.border,'0px');
+        assert.equal(result.callout.background,'rgba(212, 196, 164, 0.09)');
+        const lang=await page.locator('html').getAttribute('lang');
+        assert.equal(result.callout.text,require('./source-copy.json')[lang+'OntologyClosing']);
+        const joinLabel=lang==='uk'?'До взаємомовчання':'Join Vzayemo-silence';
         await page.locator('[data-dialog="audience"]').click();
         assert(await page.locator('#audience').isVisible());
         await page.keyboard.press('Escape');
         for (const id of ['participation-morning','participation-evening']) {
           await page.locator('[data-dialog="'+id+'"]').click();
-          const dialog=page.getByRole('dialog',{name:'До взаємомовчання',exact:true});
+          const dialog=page.getByRole('dialog',{name:joinLabel,exact:true});
           assert(await dialog.isVisible());
           assert.equal(await dialog.locator('h2').count(),0);
-          const link=dialog.getByRole('link',{name:'До взаємомовчання',exact:true});
+          const link=dialog.getByRole('link',{name:joinLabel,exact:true});
           assert(await link.isVisible());
           assert.equal(await link.getAttribute('href'),'https://us05web.zoom.us/j/89806841122');
           await page.keyboard.press('Escape');

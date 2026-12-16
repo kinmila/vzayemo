@@ -63,10 +63,9 @@ button{ display:block;margin-inline:auto }
 /* Keep only the practice triggers together, without changing dialog controls. */
 .practice-actions > button{ margin-inline:0 }
 
-/* Frame the complete Ukrainian sections, not their individual controls. */
-#en-silence, #en-ontology, #en-contacts,
-#uk-silence, #uk-contacts,
-#uk-ontology {
+/* Frame the practice and ontology sections in both locales. */
+#en-silence, #en-ontology,
+#uk-silence, #uk-ontology {
   margin-block: 24px;
   padding: 24px clamp(14px, 4vw, 24px);
   border: 1px solid rgb(232 229 223 / 16%);
@@ -74,7 +73,33 @@ button{ display:block;margin-inline:auto }
   background: rgb(232 229 223 / 6%);
 }
 
-#uk-ontology > .body > :last-child { margin-bottom: 0 }
+/* A quiet invitation within ontology, rather than another framed panel. */
+.ontology-callout {
+  margin: 28px 0 0;
+  padding: 20px clamp(14px, 3vw, 24px);
+  border-radius: 6px;
+  background: rgb(212 196 164 / 9%);
+  color: #eee4d2;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Contacts breathe directly on the dark page background. */
+#en-contacts, #uk-contacts {
+  margin-block: 24px;
+  padding: 20px 0 12px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#en-contacts h2, #uk-contacts h2 { margin-bottom: 16px }
+#en-contacts p, #uk-contacts p { margin-bottom: 10px }
+#en-contacts p:last-child, #uk-contacts p:last-child {
+  margin-bottom: 0;
+  color: #b2b0ab;
+}
 
 /* The opening text has no divider; framed panels remain unchanged. */
 #en-principle,#uk-principle{border-bottom:0}
