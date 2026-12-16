@@ -74,3 +74,6 @@ button{ display:block;margin-inline:auto }
 }
 
 #uk-ontology > .body > :last-child { margin-bottom: 0 }
+
+/* The opening text has no divider; framed panels remain unchanged. */
+#en-principle,#uk-principle{border-bottom:0}

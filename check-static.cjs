@@ -123,7 +123,9 @@ test('both Ukrainian disclosures start closed and contain the original Zoom dest
   assert.equal(blocks.length,2);
   for(const [i,match] of blocks.entries()) {
     assert.ok(match[1].includes('>До взаємомовчання</button>'));
-    assert.ok(match[1].includes('href="https://us05web.zoom.us/j/89806841122">Активне посилання на Зум</a>'));
+    assert.ok(match[1].includes('href="https://us05web.zoom.us/j/89806841122">До взаємомовчання</a>'));
+    assert.ok(match[1].includes('aria-label="До взаємомовчання"'));
+    assert.ok(!match[1].includes('<h2'));
     for(const time of i?['21-55','22-00','22-15']:['07-55','08-00','08-15']) assert.ok(match[1].includes(time));
   }
 });

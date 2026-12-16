@@ -25,7 +25,7 @@ function finishUkrainian(html) {
     const evening=index++===1;
     const copy=ukCopy.ukParticipation.map(p=>evening?p.replaceAll('08-00','22-00').replaceAll('08-15','22-15').replaceAll('07-55','21-55'):p);
     const id=evening?'participation-evening':'participation-morning';
-    return `<div class="participation"><button type="button" data-dialog="${id}" aria-haspopup="dialog" aria-controls="${id}">До взаємомовчання</button><dialog id="${id}" aria-labelledby="${id}-title"><form method="dialog"><button class="dialog-close" aria-label="Закрити"><span aria-hidden="true">×</span></button></form><h2 id="${id}-title">До взаємомовчання</h2>${paragraphs(copy)}<p><a href="${zoom}">Активне посилання на Зум</a></p></dialog></div>`;
+    return `<div class="participation"><button type="button" data-dialog="${id}" aria-haspopup="dialog" aria-controls="${id}">До взаємомовчання</button><dialog id="${id}" aria-label="До взаємомовчання"><form method="dialog"><button class="dialog-close" aria-label="Закрити"><span aria-hidden="true">×</span></button></form>${paragraphs(copy)}<p><a href="${zoom}">До взаємомовчання</a></p></dialog></div>`;
   });
   const start=html.indexOf('<details ><summary >Як долучитися');
   const end=html.indexOf('</details>',start);
