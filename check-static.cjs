@@ -80,7 +80,7 @@ test('Ukrainian copy and accessible native dialogs match the requested text', ()
 test('Ukrainian session disclosures, ontology and contacts', () => {
  const html=read('uk.html'); const copy=JSON.parse(readFileSync(join(__dirname,'source-copy.json'),'utf8'));
  for(const text of [...copy.ukParticipation,...copy.ukOntology,copy.ukDefinition,copy.ukOntologyClosing]) assert.ok(html.includes(text));
- assert.equal((html.match(/<summary>До взаємомовчання<\/summary>/g)||[]).length,2);
+ assert.equal((html.match(/>До взаємомовчання<\/button>/g)||[]).length,2);
  for(const text of ['21-55','22-00','22-15','id="uk-ontology"','id="uk-contacts"','Клуб Суверенів “Landmaker”','const dates=[8,22]','data-hour="8"']) assert.ok(html.includes(text));
  assert.ok(!html.includes('Для не членів клубу')); assert.ok(!html.includes('Як долучитися'));
 });
@@ -119,10 +119,10 @@ test('video is retired in both locales and offline, while media is preserved', (
   assert.match(read('style.css'), /\.practice-actions > button\{ margin-inline:0 \}/);
 });
 test('both Ukrainian disclosures start closed and contain the original Zoom destination', () => {
-  const blocks=[...read('uk.html').matchAll(/<details class="participation">([\s\S]*?)<\/details>/g)];
+  const blocks=[...read('uk.html').matchAll(/<div class="participation">([\s\S]*?)<\/dialog><\/div>/g)];
   assert.equal(blocks.length,2);
   for(const [i,match] of blocks.entries()) {
-    assert.ok(match[1].includes('<summary>До взаємомовчання</summary>'));
+    assert.ok(match[1].includes('>До взаємомовчання</button>'));
     assert.ok(match[1].includes('href="https://us05web.zoom.us/j/89806841122">Активне посилання на Зум</a>'));
     for(const time of i?['21-55','22-00','22-15']:['07-55','08-00','08-15']) assert.ok(match[1].includes(time));
   }
