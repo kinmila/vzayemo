@@ -98,9 +98,9 @@ test('retired sections and navigation are absent only in Ukrainian, including of
   }
 });
 
-test('centered actions precede video and modal close is an accessible corner cross', () => {
+test('centered actions precede schedule and modal close is an accessible corner cross', () => {
   const html = read('uk.html');
-  assert.ok(html.indexOf('class="practice-actions"') < html.indexOf('<video'));
+  assert.ok(html.indexOf('class="practice-actions"') < html.indexOf('class="schedule-board"'));
   assert.match(html, /class="dialog-close" aria-label="Закрити"><span aria-hidden="true">×<\/span><\/button>/);
   assert.ok(!html.includes('Закрити ×'));
   assert.match(html, /justify-content:center;flex-wrap:wrap/);
@@ -108,4 +108,22 @@ test('centered actions precede video and modal close is an accessible corner cro
   const css = read('style.css');
   assert.match(css, /h1,h2,h3,h4,h5,h6\{ text-align:center \}/);
   assert.match(css, /button\{ display:block;margin-inline:auto \}/);
+});
+
+test('video is retired in both locales and offline, while media is preserved', () => {
+  for (const html of [read('uk.html'), read('index.html'), ...['Vzayemo-uk.html','Vzayemo.html'].map(f=>readFileSync(join(__dirname,'delivery',f),'utf8'))]) {
+    assert.ok(!html.includes('<video'));
+    assert.ok(!html.includes('data:video/'));
+  }
+  assert.ok(lstatSync(join(dist,'meeting.mp4')).isFile());
+  assert.match(read('style.css'), /\.practice-actions > button\{ margin-inline:0 \}/);
+});
+test('both Ukrainian disclosures start closed and contain the original Zoom destination', () => {
+  const blocks=[...read('uk.html').matchAll(/<details class="participation">([\s\S]*?)<\/details>/g)];
+  assert.equal(blocks.length,2);
+  for(const [i,match] of blocks.entries()) {
+    assert.ok(match[1].includes('<summary>До взаємомовчання</summary>'));
+    assert.ok(match[1].includes('href="https://us05web.zoom.us/j/89806841122">Активне посилання на Зум</a>'));
+    for(const time of i?['21-55','22-00','22-15']:['07-55','08-00','08-15']) assert.ok(match[1].includes(time));
+  }
 });
