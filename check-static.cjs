@@ -15,6 +15,8 @@ test('only the intended site files are eligible for upload', () => {
     '!/app.js',
     '!/style.css',
     '!/earth-orbit.webp',
+    '!/social-uk.png',
+    '!/social-en.png',
     '!/time.mjs',
     '!/meeting.mp4',
     '!/vzayemo-uk.mp3',
@@ -134,7 +136,7 @@ test('both Ukrainian disclosures start closed and contain the original Zoom dest
 test('Ukrainian definition appears once directly below practice heading, outside dialogs', () => {
   const definition = 'Взаємомовчання - практика глибинного сутнісного спілкування у внутрішній тиші.';
   for (const html of [read('uk.html'), readFileSync(join(__dirname, 'delivery/Vzayemo-uk.html'), 'utf8')]) {
-    assert.equal(html.split(definition).length - 1, 1);
+    assert.equal(html.split("<body>")[1].split(definition).length - 1, 1);
     assert.ok(html.includes(`<h2 >Практика Взаємомовчання</h2><p >${definition}</p><div class="practice-actions">`));
     for (const id of ['participation-morning', 'participation-evening']) {
       const dialog = html.match(new RegExp(`<dialog id="${id}"[\\s\\S]*?</dialog>`));
@@ -200,4 +202,28 @@ test('localized developer credit appears once below footer navigation in site an
       assert.ok(!html.includes(lang === 'en' ? 'Сайт розроблено' : 'Website developed by'), path);
     }
   }
+});
+
+test('localized static social metadata and distinct 1200x630 PNG covers', async () => {
+  const {socialMetadata,ukDescription} = await import('./src/social.mjs');
+  const copy = require('./source-copy.json');
+  assert.equal(copy.enDefinition,require('./approved-en-copy.json').enDefinition);
+  for (const [lang,file] of [['uk','uk.html'],['en','index.html']]) {
+    const html=read(file);
+    const description=lang==='uk'?ukDescription:copy.enDefinition;
+    for(const key of ['description','og:description','twitter:description'])
+      assert.ok(html.includes(`="${key}" content="${description}">`));
+    assert.ok(html.includes(`property="og:locale" content="${lang==='uk'?'uk_UA':'en_US'}"`));
+    const tags=socialMetadata(lang,copy,'https://example.test');
+    assert.ok(tags.includes(`property="og:image" content="https://example.test/social-${lang}.png"`));
+    assert.ok(tags.includes(`name="twitter:image" content="https://example.test/social-${lang}.png"`));
+    assert.ok(tags.includes('content="summary_large_image"'));
+    assert.ok(tags.includes('content="image/png"'));
+    const png=readFileSync(join(dist,`social-${lang}.png`));
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+    assert.deepEqual(png,readFileSync(join(__dirname,`src/social-${lang}.png`)));
+    assert.ok(!socialMetadata(lang,copy,'').includes('property="og:image"'));
+  }
+  assert.throws(()=>socialMetadata('en',copy,'http://example.test'));
 });
