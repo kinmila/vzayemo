@@ -114,3 +114,5 @@ button{ display:block;margin-inline:auto }
 #en-principle + #en-silence{margin-top:8px}
 #en-principle{padding-bottom:11px}
 @media(max-width:600px){#en-principle{padding-bottom:3px}}
+
+.footer-credit{margin:0;padding:12px 8px;border-top:1px solid #343434;background:#080e1a;color:#b2b0ab;text-align:center;font-size:12px;line-height:1.7;overflow-wrap:anywhere}

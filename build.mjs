@@ -22,7 +22,7 @@ function page(l){
  section('silence',`<h2 >${t[1]}</h2><p >${c('Definition')}</p><div class="practice-actions">${[['audience',2,'ForWhom'],['method',3,'How']].map(([id,n,key])=>trigger(id,t[n])+dialog(id,t[n],paras(c(key)))).join('')}</div><div class="schedule-board"><p class="countdown" id="${l}-schedule" hidden><span class="countdown-label">${t[17]}</span> <span class="countdown-value" role="timer" aria-live="off"></span></p><p class="eyebrow schedule-label">${t[13]}</p><div class="schedule">${sessions}</div></div>`)+
  section('ontology',`<h2>${t[7]}</h2>${paras(c('Ontology'))}<p class="ontology-callout">${c('OntologyClosing')}</p>`)+
  section('contacts',`<h2>${t[9]}</h2><p>${t[10]} <a href="mailto:vzayemo@gmail.com">vzayemo@gmail.com</a></p><p>${t[11]}</p>`)+
- `</main><footer><nav class="footer-nav" aria-label="${t[20]}">${nav()}</nav></footer></article>`;
+ `</main><footer><nav class="footer-nav" aria-label="${t[20]}">${nav()}</nav><p class="footer-credit">${l==='uk'?'Сайт розроблено':'Website developed by'} <a href="https://turkov.ch/">Serhii "KM" Turkov</a>.</p></footer></article>`;
 }
 const app=(await readFile('src/time.mjs','utf8')).replaceAll('export function','function')+'\n'+(await readFile('src/app.js','utf8')).replace("import {nextSession} from './time.mjs';",'');
 const localeScript=await readFile('src/locale.js','utf8');
