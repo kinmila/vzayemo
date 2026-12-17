@@ -113,12 +113,11 @@ Committed 1200×630 PNG covers: src/social-uk.png and src/social-en.png.
 Regenerate optionally with Python/Pillow: python3 scripts/social-covers.py.
 No image-generation API, runtime font request, or build dependency is needed.
 
-Canonical origin is NOT established by this repository: the documented temporary
-Quick Tunnel failed the live check on 2026-12-17; Wrangler's Worker identity is
-explicitly unverified above. Before publication, confirm the permanent HTTPS
-origin and build with SITE_ORIGIN=https://confirmed-host npm run build.
-This emits absolute localized Open Graph/Twitter image URLs in static HTML,
-without relying on JavaScript. Without SITE_ORIGIN, local/offline builds omit
-URL metadata rather than invent a public domain. Titles, descriptions, locales
-and card type are still included. Both images are copied and allowlisted.
-No crawler/indexing directives have changed.
+The user confirmed https://vzayemo.kinmila.workers.dev on 2026-12-17.
+Both /index.html and /uk.html returned HTTP 200 with the expected locale in
+a live check. This is the durable default for ordinary builds; SITE_ORIGIN
+can override it with another HTTPS origin. Static HTML contains absolute,
+locale-specific Open Graph/Twitter image and page URLs without JavaScript.
+Offline packaging preserves these public metadata URLs while rewriting local
+navigation. Both covers are copied and allowlisted. No crawler/indexing
+directives have changed. New social metadata is not verified as published.

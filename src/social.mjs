@@ -1,6 +1,7 @@
+export const canonicalOrigin = 'https://vzayemo.kinmila.workers.dev';
 export const ukDescription = 'Взаємомовчання - практика глибинного сутнісного спілкування у внутрішній тиші.';
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-export function socialMetadata(locale, copy, origin = process.env.SITE_ORIGIN) {
+export function socialMetadata(locale, copy, origin = process.env.SITE_ORIGIN || canonicalOrigin) {
   if (origin) {
     const url = new URL(origin);
     if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash || url.username || url.password) throw new Error('SITE_ORIGIN must be an HTTPS origin');
@@ -11,7 +12,7 @@ export function socialMetadata(locale, copy, origin = process.env.SITE_ORIGIN) {
   const description = uk ? ukDescription : copy.enDefinition;
   const image = `${origin || ''}/social-${locale}.png`;
   const tag = (key,value,attr='property') => `<meta ${attr}="${key}" content="${escape(value)}">`;
-  // A production origin must be verified before publishing. Offline drafts omit URL metadata.
+  // Confirmed public origin; callers may explicitly omit URL metadata with an empty origin.
   return tag('description',description,'name') +
     tag('og:title',title) + tag('og:description',description) + tag('og:type','website') +
     tag('og:locale',uk?'uk_UA':'en_US') +

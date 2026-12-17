@@ -210,7 +210,7 @@ test('localized developer credit appears once without footer navigation in site 
 });
 
 test('localized static social metadata and distinct 1200x630 PNG covers', async () => {
-  const {socialMetadata,ukDescription} = await import('./src/social.mjs');
+  const {socialMetadata,ukDescription,canonicalOrigin} = await import('./src/social.mjs');
   const copy = require('./source-copy.json');
   assert.equal(copy.enDefinition,require('./approved-en-copy.json').enDefinition);
   for (const [lang,file] of [['uk','uk.html'],['en','index.html']]) {
@@ -219,6 +219,18 @@ test('localized static social metadata and distinct 1200x630 PNG covers', async 
     for(const key of ['description','og:description','twitter:description'])
       assert.ok(html.includes(`="${key}" content="${description}">`));
     assert.ok(html.includes(`property="og:locale" content="${lang==='uk'?'uk_UA':'en_US'}"`));
+    const origin=process.env.SITE_ORIGIN || canonicalOrigin;
+    const title=lang==='uk'?'Взаємо — Практика Взаємомовчання':'Vzayemo — The practice of Vzayemo-Silence';
+    for (const document of [html,readFileSync(join(__dirname,'delivery',lang==='uk'?'Vzayemo-uk.html':'Vzayemo.html'),'utf8')]) {
+      assert.ok(document.includes(`property="og:title" content="${title}"`));
+      assert.ok(document.includes(`name="twitter:title" content="${title}"`));
+      assert.ok(document.includes(`property="og:url" content="${origin}/${file}"`));
+      assert.ok(document.includes(`property="og:image" content="${origin}/social-${lang}.png"`));
+      assert.ok(document.includes(`name="twitter:image" content="${origin}/social-${lang}.png"`));
+      assert.ok(!document.includes(`/social-${lang==='uk'?'en':'uk'}.png`));
+      assert.ok(document.includes('property="og:image:width" content="1200"'));
+      assert.ok(document.includes('property="og:image:height" content="630"'));
+    }
     const tags=socialMetadata(lang,copy,'https://example.test');
     assert.ok(tags.includes(`property="og:image" content="https://example.test/social-${lang}.png"`));
     assert.ok(tags.includes(`name="twitter:image" content="https://example.test/social-${lang}.png"`));
