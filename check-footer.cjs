@@ -1,1 +1,24 @@
-const{chromium}=require('/home/kinmila/.openclaw/workspace/coding-workshop/worktrees/lln-website-preview/node_modules/playwright');const assert=require('node:assert/strict');(async()=>{const browser=await chromium.launch({executablePath:'/snap/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});try{for(const width of [320,390,768,1440])for(const lang of ['en','uk']){const page=await browser.newPage({viewport:{width,height:900}});await page.goto('https://dylan-praise-curves-behavioral.trycloudflare.com/'+(lang==='uk'?'uk.html':'index.html?lang=en'));const getLinks=selector=>page.locator(selector).evaluateAll(es=>es.map(e=>[e.getAttribute('href'),e.textContent]));assert.deepEqual(await getLinks('.footer-nav a'),await getLinks('.site-menu nav>a'));assert.equal(await page.locator('.footer-nav a').count(),5);await page.waitForFunction(()=>document.querySelector('.footer-contact a').href==='mailto:vzayemo@gmail.com');assert.equal(await page.locator('footer').evaluate(e=>getComputedStyle(e).fontSize),'13px');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('footer').scrollIntoViewIfNeeded();if([390,1440].includes(width))await page.screenshot({path:__dirname+'/preview-footer-'+lang+'-'+width+'.png'});await page.locator('.footer-nav a').nth(3).click();assert.equal(new URL(page.url()).hash,'#'+lang+'-about');await page.close();}console.log('PASS public footer8locale/viewport combinations, exact duplicated menu5links, small13px, contact mailto, actual anchor click/nooverflow');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  for(const file of ['dist/index.html','dist/uk.html','delivery/Vzayemo.html','delivery/Vzayemo-uk.html']){
+   for(const width of [320,390,768,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    await page.goto(pathToFileURL(path.resolve(file)).href);
+    assert.equal(await page.locator('footer nav, .footer-nav').count(),0);
+    assert.equal(await page.locator('header .site-menu nav>a').count(),4);
+    const credit=page.locator('footer .footer-credit');
+    assert.equal(await credit.locator('a').getAttribute('href'),'https://turkov.ch/');
+    assert.equal(await credit.locator('a').textContent(),'Serhii "KM" Turkov');
+    assert((await credit.textContent()).startsWith(file.includes('uk')?'Сайт розроблено':'Website developed by'));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.close();
+   }
+  }
+  console.log('PASS footer absent, header intact, linked localized credit and no overflow: 16 page/viewport combinations');
+ } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

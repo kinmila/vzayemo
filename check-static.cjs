@@ -187,7 +187,7 @@ test('approved English copy, labels and participation times are exact',()=>{
  });
 });
 
-test('localized developer credit appears once below footer navigation in site and offline pages', () => {
+test('localized developer credit appears once without footer navigation in site and offline pages', () => {
   for (const [lang, prefix, site, offline] of [
     ['en', 'Website developed by', 'index.html', 'Vzayemo.html'],
     ['uk', 'Сайт розроблено', 'uk.html', 'Vzayemo-uk.html'],
@@ -197,7 +197,12 @@ test('localized developer credit appears once below footer navigation in site an
       const credit = '<p class="footer-credit">'+prefix+' <a href="https://turkov.ch/">Serhii "KM" Turkov</a>.</p>';
       assert.equal(html.split('class="footer-credit"').length - 1, 1, path);
       assert.equal(html.split('https://turkov.ch/').length - 1, 1, path);
-      assert.ok(html.includes('</nav>'+credit+'</footer>'), path);
+      assert.ok(html.includes('<footer>'+credit+'</footer>'), path);
+      assert.doesNotMatch(html, /class="footer-nav"/);
+      const header = html.match(/<header[\s\S]*?<\/header>/)[0];
+      for (const id of ['silence','schedule','ontology','contacts']) {
+        assert.ok(header.includes('href="#'+lang+'-'+id+'"'), path);
+      }
       assert.equal(html.split('Serhii "KM" Turkov').length - 1, 1, path);
       assert.ok(!html.includes(lang === 'en' ? 'Сайт розроблено' : 'Website developed by'), path);
     }
