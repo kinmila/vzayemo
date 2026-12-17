@@ -160,3 +160,27 @@ test('the Ukrainian opening-to-practice boundary remains tightened', () => {
  assert.equal((html.match(/<dialog /g)||[]).length,4);
  }
 });
+
+test('approved English copy, labels and participation times are exact',()=>{
+ const copy=require('./source-copy.json'), approved=require('./approved-en-copy.json');
+ for(const [key,value] of Object.entries(approved)) assert.deepEqual(copy[key],value,key);
+ const html=read('index.html');
+ for(const label of ['Vzayemo: Being Together in Silence','The Practice','Schedule','The Vzayemo Principle','Contact','Get in touch','Landmaker — Club of Sovereigns','Every day · 15 minutes','Our next session begins in:','We’re sitting in silence now']) assert.ok(html.includes(label),label);
+ for(const nav of html.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)){
+  assert.deepEqual([...nav[1].matchAll(/href="#[^"]+">([^<]+)<\/a>/g)].map(m=>m[1]),['The Practice','Schedule','The Vzayemo Principle','Contact']);
+ }
+ const blocks=[...html.matchAll(/<div class="participation">([\s\S]*?)<\/dialog><\/div>/g)];
+ assert.equal(blocks.length,2);
+ blocks.forEach(([_,body],i)=>{
+  assert.ok(body.includes('>Join us in silence</button>'));
+  assert.ok(body.includes('aria-label="Join us in silence"'));
+  assert.ok(body.includes('href="https://us05web.zoom.us/j/89806841122">Join us on Zoom</a>'));
+  assert.ok(!body.includes('<h2'));
+  for(const paragraph of approved.enParticipation){
+   const expected=i?paragraph.replaceAll('08:00','22:00').replaceAll('08:15','22:15').replaceAll('07:55','21:55'):paragraph;
+   assert.ok(body.includes('<p>'+expected+'</p>'),expected);
+  }
+  assert.doesNotMatch(body,/08-00|08-15|07-55/);
+  if(i) assert.doesNotMatch(body,/08:00|08:15|07:55/);
+ });
+});
