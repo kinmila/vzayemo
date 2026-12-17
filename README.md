@@ -121,3 +121,10 @@ locale-specific Open Graph/Twitter image and page URLs without JavaScript.
 Offline packaging preserves these public metadata URLs while rewriting local
 navigation. Both covers are copied and allowlisted. No crawler/indexing
 directives have changed. New social metadata is not verified as published.
+
+Future domain migration (only after that domain is ready): run
+`SITE_ORIGIN=https://vzayemo.org npm run build && node package.mjs`.
+The single origin setting in src/social.mjs drives canonical links, og:url,
+og:image and twitter:image for both languages. This does not provision a
+domain or change deployment configuration; the current default stays on
+workers.dev until the migration is authorized.

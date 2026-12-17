@@ -224,6 +224,7 @@ test('localized static social metadata and distinct 1200x630 PNG covers', async 
     for (const document of [html,readFileSync(join(__dirname,'delivery',lang==='uk'?'Vzayemo-uk.html':'Vzayemo.html'),'utf8')]) {
       assert.ok(document.includes(`property="og:title" content="${title}"`));
       assert.ok(document.includes(`name="twitter:title" content="${title}"`));
+      assert.ok(document.includes(`rel="canonical" href="${origin}/${file}"`));
       assert.ok(document.includes(`property="og:url" content="${origin}/${file}"`));
       assert.ok(document.includes(`property="og:image" content="${origin}/social-${lang}.png"`));
       assert.ok(document.includes(`name="twitter:image" content="${origin}/social-${lang}.png"`));
