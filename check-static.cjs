@@ -165,7 +165,7 @@ test('approved English copy, labels and participation times are exact',()=>{
  const copy=require('./source-copy.json'), approved=require('./approved-en-copy.json');
  for(const [key,value] of Object.entries(approved)) assert.deepEqual(copy[key],value,key);
  const html=read('index.html');
- for(const label of ['Vzayemo: Being Together in Silence','The Practice','Schedule','The Vzayemo Principle','Contact','Get in touch','Landmaker — Club of Sovereigns','Every day · 15 minutes','Our next session begins in:','We’re sitting in silence now']) assert.ok(html.includes(label),label);
+ for(const label of ['The practice of Vzayemo-Silence','The Practice','Schedule','The Vzayemo Principle','Contact','Get in touch','Landmaker — Club of Sovereigns','Every day · 15 minutes','Our next session begins in:','We’re sitting in silence now']) assert.ok(html.includes(label),label);
  for(const nav of html.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)){
   assert.deepEqual([...nav[1].matchAll(/href="#[^"]+">([^<]+)<\/a>/g)].map(m=>m[1]),['The Practice','Schedule','The Vzayemo Principle','Contact']);
  }
